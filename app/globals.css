@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface2: #eef0f4; --line: #dde1e8;
+  --fg: #12161d; --muted: #566072; --accent: #2457d6; --accent-fg: #ffffff;
+  --high: #b3261e; --high-bg: #fde8e6; --med: #8a5a00; --med-bg: #fff1d6; --low: #1d6b45; --low-bg: #dcf3e6;
+  --code: #f1f3f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0f14; --surface: #141922; --surface2: #1b212c; --line: #283041;
+    --fg: #e8ecf3; --muted: #97a3b6; --accent: #6b93ff; --accent-fg: #0c0f14;
+    --high: #ff8a80; --high-bg: #3a1a19; --med: #f5c26b; --med-bg: #372a10; --low: #6fd3a0; --low-bg: #12301f;
+    --code: #0f131a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0f14; --surface: #141922; --surface2: #1b212c; --line: #283041;
+  --fg: #e8ecf3; --muted: #97a3b6; --accent: #6b93ff; --accent-fg: #0c0f14;
+  --high: #ff8a80; --high-bg: #3a1a19; --med: #f5c26b; --med-bg: #372a10; --low: #6fd3a0; --low-bg: #12301f;
+  --code: #0f131a;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface2: var(--surface2);
+  --color-line: var(--line); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-accent-fg: var(--accent-fg);
+  --color-high: var(--high); --color-high-bg: var(--high-bg);
+  --color-med: var(--med); --color-med-bg: var(--med-bg);
+  --color-low: var(--low); --color-low-bg: var(--low-bg);
+  --color-code: var(--code);
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-surface p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-fg transition hover:bg-surface2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-accent text-accent-fg hover:opacity-90 hover:bg-accent; }
+  .btn-danger { @apply border-transparent bg-high text-bg hover:opacity-90 hover:bg-high; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted; }
+  .badge { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold; }
+  .h-page { @apply text-2xl font-semibold tracking-tight; }
+  .code { @apply overflow-x-auto rounded-lg border border-line bg-code p-3 font-mono text-[13px] leading-6; }
+}

@@ -1,0 +1,4 @@
+# SYNTHETIC FIXTURE - fake values only
+DB_PASSWORD = "Sup3rS3cretFixture!"
+TOKEN = "ghp_FIXTUREFIXTUREFIXTUREFIXTUREFIXTURE1234"
+SAFE = "your_api_key_here"
